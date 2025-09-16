@@ -1,0 +1,67 @@
+
+Section CONST :
+
+https://stackoverflow.com/questions/15999123/const-before-parameter-vs-const-after-function-name-in-c
+                            
+// ---------------------- //
+
+Methods :
+
+const after a method name means that the (self) object attributes cannot
+be changed by this method, unless they are mutable.
+
+                            vvvv -> Attributes won't be changed by this method 
+                                    call ( Unless they are mutable ).
+const LevelInfos& GetBids() const { return bids_; }
+
+// ---------------------- //
+
+Variables :
+
+Defining constant variables with the const keyword means not being able to change their value. 
+
+When defining const with a pointer the following is valid :
+
+If const is before the "*" symbol then the value in memory is not changeable after
+but the pointer is changeable.
+
+otherwise if const is after the "*" symbol then the value in memory is changeable 
+but the pointer is not.
+
+int const* ptr;  -> Doing : any operation that changes the value in memory
+                    for example by dereferencing *ptr would result in a compiler
+                        error.
+
+int * const ptr; -> Doing : any operation that changes the value of the pointer itself
+                    is a compiler error.
+
+these can be stacked : const int* const ptr; -> Both cases apply.
+
+
+Keep track of the location of the "*" symbol so that you don't have to remember.
+
+const int* ptr;  vvvv
+int const* ptr;  These have the same meaning.
+
+// ----------------------- //
+
+for each 
+
+for ( type var_name : iterable_obj ) 
+{
+    ...
+}
+
+            vvvv Generic ( initializing a vector )
+std::vector<type> var_name;
+
+var_name.push_back( type ); ( insert )
+
+std::to_string( type ); ( C++11 convertion to string )
+
+// ----------------------- //
+
+
+
+
+
